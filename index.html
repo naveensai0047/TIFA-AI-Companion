@@ -1,0 +1,179 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>TIFA AI Companion</title>
+
+<style>
+
+body {
+
+  margin:0;
+
+  background:linear-gradient(160deg,#241332,#090914);
+
+  color:white;
+
+  font-family:Arial,sans-serif;
+
+  text-align:center;
+
+  min-height:100vh;
+
+}
+
+main {padding:45px 20px;}
+
+h1 {font-size:48px;letter-spacing:8px;}
+
+.avatar {
+
+  margin:45px auto 25px;
+
+  width:190px;height:190px;
+
+  border-radius:50%;
+
+  background:radial-gradient(circle,#b78bd4,#54376c);
+
+  display:grid;place-items:center;
+
+  font-size:85px;
+
+}
+
+p {color:#d6c3e5;line-height:1.6;}
+
+button {
+
+  background:#a16ac5;color:white;
+
+  border:0;border-radius:30px;
+
+  padding:16px 25px;font-size:17px;
+
+  margin:10px;
+
+}
+
+input {
+
+  width:85%;padding:15px;
+
+  border-radius:12px;border:0;
+
+  margin:15px 0;font-size:16px;
+
+}
+
+#reply {
+
+  background:#ffffff12;padding:20px;
+
+  border-radius:16px;min-height:50px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<main>
+
+<h1>TIFA</h1>
+
+<p>Your personal AI companion</p>
+
+<div class="avatar">♡</div>
+
+<p id="status">I'm ready to meet you.</p>
+
+<div id="reply">Hello! I'm TIFA. Let's start our journey together.</div>
+
+<input id="message" placeholder="Write something to TIFA">
+
+<br>
+
+<button onclick="talk()">Send</button>
+
+<button onclick="listen()">🎙 Speak</button>
+
+</main>
+
+<script>
+
+function talk() {
+
+ const input=document.getElementById("message");
+
+ const text=input.value.trim();
+
+ if(!text)return;
+
+ const answer="I heard you! I'm TIFA. Soon we'll have many wonderful conversations together.";
+
+ document.getElementById("reply").textContent="You: "+text+"\nTIFA: "+answer;
+
+ input.value="";
+
+ speak(answer);
+
+}
+
+function speak(text) {
+
+ const utterance=new SpeechSynthesisUtterance(text);
+
+ utterance.lang="en-US";
+
+ speechSynthesis.speak(utterance);
+
+}
+
+function listen() {
+
+ const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+ if(!R) {
+
+  document.getElementById("status").textContent="Please use your iPhone keyboard microphone.";
+
+  return;
+
+ }
+
+ const r=new R();
+
+ r.lang="en-US";
+
+ document.getElementById("status").textContent="Listening...";
+
+ r.onresult=e=>{
+
+  document.getElementById("message").value=e.results[0][0].transcript;
+
+  talk();
+
+ };
+
+ r.onerror=()=>document.getElementById("status").textContent="Please try again.";
+
+ r.start();
+
+}
+
+</script>
+
+</body>
+
+</html>
