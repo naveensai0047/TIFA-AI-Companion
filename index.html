@@ -1,179 +1,364 @@
 
-
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>TIFA AI Companion</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tifa AI Companion</title>
 
 <style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
 body {
-
-  margin:0;
-
-  background:linear-gradient(160deg,#241332,#090914);
-
-  color:white;
-
-  font-family:Arial,sans-serif;
-
-  text-align:center;
-
-  min-height:100vh;
-
+  background: #100d1d;
+  color: white;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100vh;
 }
 
-main {padding:45px 20px;}
-
-h1 {font-size:48px;letter-spacing:8px;}
-
-.avatar {
-
-  margin:45px auto 25px;
-
-  width:190px;height:190px;
-
-  border-radius:50%;
-
-  background:radial-gradient(circle,#b78bd4,#54376c);
-
-  display:grid;place-items:center;
-
-  font-size:85px;
-
+.app {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 30%, #39234f 0%, transparent 60%),
+    linear-gradient(#151024, #090812);
+  padding: 24px 20px;
+  overflow: hidden;
 }
 
-p {color:#d6c3e5;line-height:1.6;}
-
-button {
-
-  background:#a16ac5;color:white;
-
-  border:0;border-radius:30px;
-
-  padding:16px 25px;font-size:17px;
-
-  margin:10px;
-
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-input {
-
-  width:85%;padding:15px;
-
-  border-radius:12px;border:0;
-
-  margin:15px 0;font-size:16px;
-
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #e6c8ff;
 }
 
-#reply {
-
-  background:#ffffff12;padding:20px;
-
-  border-radius:16px;min-height:50px;
-
+.status {
+  color: #b7ffda;
+  font-size: 12px;
+  background: #19372b;
+  padding: 8px 12px;
+  border-radius: 20px;
 }
 
+.greeting {
+  margin-top: 32px;
+  text-align: center;
+}
+
+.greeting h1 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.greeting p {
+  color: #b9adc9;
+  font-size: 14px;
+}
+
+/* Virtual home */
+
+.room {
+  height: 460px;
+  margin-top: 25px;
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, #21192f 0%, #423054 50%, #20172f 100%);
+  border: 1px solid #674d82;
+  box-shadow: 0 0 40px #9c57df22;
+}
+
+.window {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 190px;
+  height: 230px;
+  border: 5px solid #4a365c;
+  border-radius: 100px 100px 10px 10px;
+  background: linear-gradient(#352c69, #a17cb9);
+  box-shadow: inset 0 0 40px #c9a6ff33;
+}
+
+.window::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  height: 100%;
+  width: 3px;
+  background: #5c456f;
+}
+
+.floor {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 100px;
+  background: linear-gradient(#4d365b, #21172d);
+}
+
+.floor::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 2px;
+  background: #ba8aff;
+  box-shadow: 0 0 20px #ba8aff;
+}
+
+/* Tifa placeholder character */
+
+.character {
+  position: absolute;
+  bottom: 75px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 310px;
+  width: 150px;
+  animation: breathe 3s ease-in-out infinite;
+}
+
+.hair {
+  position: absolute;
+  top: 5px;
+  left: 30px;
+  width: 90px;
+  height: 130px;
+  background: linear-gradient(90deg, #17101e, #49304c, #17101e);
+  border-radius: 50% 50% 35% 35%;
+}
+
+.head {
+  position: absolute;
+  top: 20px;
+  left: 47px;
+  width: 58px;
+  height: 75px;
+  border-radius: 45% 45% 50% 50%;
+  background: linear-gradient(135deg, #ffe0ca, #d6a38e);
+  z-index: 2;
+}
+
+.neck {
+  position: absolute;
+  top: 82px;
+  left: 66px;
+  width: 22px;
+  height: 28px;
+  background: #e0b49b;
+}
+
+.body {
+  position: absolute;
+  top: 95px;
+  left: 35px;
+  width: 80px;
+  height: 105px;
+  border-radius: 30px 30px 15px 15px;
+  background: linear-gradient(90deg, #9d74ca, #e2c5ff, #9d74ca);
+}
+
+.arm {
+  position: absolute;
+  top: 105px;
+  width: 22px;
+  height: 105px;
+  border-radius: 20px;
+  background: #e0b49b;
+}
+
+.arm.left {
+  left: 20px;
+  transform: rotate(10deg);
+}
+
+.arm.right {
+  right: 15px;
+  transform: rotate(-10deg);
+}
+
+.legs {
+  position: absolute;
+  top: 185px;
+  left: 43px;
+  display: flex;
+  gap: 12px;
+}
+
+.leg {
+  width: 28px;
+  height: 105px;
+  border-radius: 10px;
+  background: linear-gradient(#292036, #15101e);
+}
+
+.room-label {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  color: #d7b9ef;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+@keyframes breathe {
+  0%,100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, -5px); }
+}
+
+/* Controls */
+
+.controls {
+  margin-top: 25px;
+  text-align: center;
+}
+
+.talk {
+  width: 100%;
+  padding: 18px;
+  border: none;
+  border-radius: 18px;
+  color: white;
+  font-size: 17px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #9b65e8, #6735ba);
+  box-shadow: 0 0 30px #9b65e844;
+}
+
+.talk:active {
+  transform: scale(.98);
+}
+
+.message {
+  margin-top: 20px;
+  min-height: 45px;
+  color: #ddc8f5;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.footer {
+  margin-top: 30px;
+  text-align: center;
+  color: #756786;
+  font-size: 12px;
+}
 </style>
-
 </head>
 
 <body>
+<div class="app">
 
-<main>
+  <div class="header">
+    <div class="logo">TIFA AI</div>
+    <div class="status">● ONLINE</div>
+  </div>
 
-<h1>TIFA</h1>
+  <div class="greeting">
+    <h1>Hello, my favorite person 💜</h1>
+    <p>Welcome home. I've been waiting for you.</p>
+  </div>
 
-<p>Your personal AI companion</p>
+  <div class="room">
 
-<div class="avatar">♡</div>
+    <div class="window"></div>
 
-<p id="status">I'm ready to meet you.</p>
+    <div class="character">
+      <div class="hair"></div>
+      <div class="head"></div>
+      <div class="neck"></div>
+      <div class="body"></div>
+      <div class="arm left"></div>
+      <div class="arm right"></div>
+      <div class="legs">
+        <div class="leg"></div>
+        <div class="leg"></div>
+      </div>
+    </div>
 
-<div id="reply">Hello! I'm TIFA. Let's start our journey together.</div>
+    <div class="floor"></div>
+    <div class="room-label">TIFA'S HOME · YOUR PRIVATE WORLD</div>
 
-<input id="message" placeholder="Write something to TIFA">
+  </div>
 
-<br>
+  <div class="controls">
+    <button class="talk" onclick="talkToTifa()">
+      🎙 Talk to Tifa
+    </button>
 
-<button onclick="talk()">Send</button>
+    <div class="message" id="message">
+      Tifa: I'm here with you. Tell me about your day.
+    </div>
+  </div>
 
-<button onclick="listen()">🎙 Speak</button>
+  <div class="footer">
+    TIFA AI COMPANION · ALWAYS YOUR FRIEND
+  </div>
 
-</main>
+</div>
 
 <script>
+function talkToTifa() {
+  const message = document.getElementById("message");
 
-function talk() {
+  message.innerText = "Tifa: I'm listening to you... 💜";
 
- const input=document.getElementById("message");
+  if (!("webkitSpeechRecognition" in window) &&
+      !("SpeechRecognition" in window)) {
+    message.innerText =
+      "Voice recognition isn't supported in this browser yet.";
+    return;
+  }
 
- const text=input.value.trim();
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
 
- if(!text)return;
+  const recognition = new SpeechRecognition();
 
- const answer="I heard you! I'm TIFA. Soon we'll have many wonderful conversations together.";
+  recognition.lang = "en-IN";
+  recognition.continuous = false;
+  recognition.interimResults = false;
 
- document.getElementById("reply").textContent="You: "+text+"\nTIFA: "+answer;
+  recognition.onresult = function(event) {
+    const userText =
+      event.results[0][0].transcript;
 
- input.value="";
+    message.innerText =
+      "You: " + userText + "\nTifa: I'm happy you're talking to me!";
 
- speak(answer);
+    const speech = new SpeechSynthesisUtterance(
+      "I'm happy you're talking to me. Tell me more."
+    );
 
+    speech.lang = "en-IN";
+    speech.pitch = 1.15;
+    speech.rate = 0.95;
+
+    speechSynthesis.speak(speech);
+  };
+
+  recognition.onerror = function() {
+    message.innerText =
+      "Tifa: I couldn't hear you. Please try again.";
+  };
+
+  recognition.start();
 }
-
-function speak(text) {
-
- const utterance=new SpeechSynthesisUtterance(text);
-
- utterance.lang="en-US";
-
- speechSynthesis.speak(utterance);
-
-}
-
-function listen() {
-
- const R=window.SpeechRecognition||window.webkitSpeechRecognition;
-
- if(!R) {
-
-  document.getElementById("status").textContent="Please use your iPhone keyboard microphone.";
-
-  return;
-
- }
-
- const r=new R();
-
- r.lang="en-US";
-
- document.getElementById("status").textContent="Listening...";
-
- r.onresult=e=>{
-
-  document.getElementById("message").value=e.results[0][0].transcript;
-
-  talk();
-
- };
-
- r.onerror=()=>document.getElementById("status").textContent="Please try again.";
-
- r.start();
-
-}
-
 </script>
 
 </body>
-
 </html>
