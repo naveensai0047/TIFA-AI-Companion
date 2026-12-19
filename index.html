@@ -346,6 +346,9 @@ document.getElementById("talk").onclick = () => {
 
   recognition.start();
 };
+document.getElementById("status").textContent =
+  "TIFA TEST: JavaScript is running. Three.js = " +
+  (window.THREE ? "LOADED" : "NOT LOADED");
 </script>
 </body>
 <div id="tifa-debug" style="
