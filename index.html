@@ -3,362 +3,239 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tifa AI Companion</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Tifa AI - Virtual Home</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  background: #100d1d;
-  color: white;
-  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-  min-height: 100vh;
-}
-
-.app {
-  min-height: 100vh;
-  background:
-    radial-gradient(ellipse at 50% 30%, #39234f 0%, transparent 60%),
-    linear-gradient(#151024, #090812);
-  padding: 24px 20px;
-  overflow: hidden;
-}
-
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  color: #e6c8ff;
-}
-
-.status {
-  color: #b7ffda;
-  font-size: 12px;
-  background: #19372b;
-  padding: 8px 12px;
-  border-radius: 20px;
-}
-
-.greeting {
-  margin-top: 32px;
-  text-align: center;
-}
-
-.greeting h1 {
-  font-size: 30px;
-  margin-bottom: 8px;
-}
-
-.greeting p {
-  color: #b9adc9;
-  font-size: 14px;
-}
-
-/* Virtual home */
-
-.room {
-  height: 460px;
-  margin-top: 25px;
-  border-radius: 24px;
-  position: relative;
-  overflow: hidden;
-  background:
-    linear-gradient(90deg, #21192f 0%, #423054 50%, #20172f 100%);
-  border: 1px solid #674d82;
-  box-shadow: 0 0 40px #9c57df22;
-}
-
-.window {
-  position: absolute;
-  top: 30px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 190px;
-  height: 230px;
-  border: 5px solid #4a365c;
-  border-radius: 100px 100px 10px 10px;
-  background: linear-gradient(#352c69, #a17cb9);
-  box-shadow: inset 0 0 40px #c9a6ff33;
-}
-
-.window::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  height: 100%;
-  width: 3px;
-  background: #5c456f;
-}
-
-.floor {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  height: 100px;
-  background: linear-gradient(#4d365b, #21172d);
-}
-
-.floor::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  width: 100%;
-  height: 2px;
-  background: #ba8aff;
-  box-shadow: 0 0 20px #ba8aff;
-}
-
-/* Tifa placeholder character */
-
-.character {
-  position: absolute;
-  bottom: 75px;
-  left: 50%;
-  transform: translateX(-50%);
-  height: 310px;
-  width: 150px;
-  animation: breathe 3s ease-in-out infinite;
-}
-
-.hair {
-  position: absolute;
-  top: 5px;
-  left: 30px;
-  width: 90px;
-  height: 130px;
-  background: linear-gradient(90deg, #17101e, #49304c, #17101e);
-  border-radius: 50% 50% 35% 35%;
-}
-
-.head {
-  position: absolute;
-  top: 20px;
-  left: 47px;
-  width: 58px;
-  height: 75px;
-  border-radius: 45% 45% 50% 50%;
-  background: linear-gradient(135deg, #ffe0ca, #d6a38e);
-  z-index: 2;
-}
-
-.neck {
-  position: absolute;
-  top: 82px;
-  left: 66px;
-  width: 22px;
-  height: 28px;
-  background: #e0b49b;
-}
-
-.body {
-  position: absolute;
-  top: 95px;
-  left: 35px;
-  width: 80px;
-  height: 105px;
-  border-radius: 30px 30px 15px 15px;
-  background: linear-gradient(90deg, #9d74ca, #e2c5ff, #9d74ca);
-}
-
-.arm {
-  position: absolute;
-  top: 105px;
-  width: 22px;
-  height: 105px;
-  border-radius: 20px;
-  background: #e0b49b;
-}
-
-.arm.left {
-  left: 20px;
-  transform: rotate(10deg);
-}
-
-.arm.right {
-  right: 15px;
-  transform: rotate(-10deg);
-}
-
-.legs {
-  position: absolute;
-  top: 185px;
-  left: 43px;
-  display: flex;
-  gap: 12px;
-}
-
-.leg {
-  width: 28px;
-  height: 105px;
-  border-radius: 10px;
-  background: linear-gradient(#292036, #15101e);
-}
-
-.room-label {
-  position: absolute;
-  bottom: 20px;
-  left: 20px;
-  color: #d7b9ef;
-  font-size: 12px;
-  letter-spacing: 2px;
-}
-
-@keyframes breathe {
-  0%,100% { transform: translate(-50%, 0); }
-  50% { transform: translate(-50%, -5px); }
-}
-
-/* Controls */
-
-.controls {
-  margin-top: 25px;
-  text-align: center;
-}
-
-.talk {
-  width: 100%;
-  padding: 18px;
-  border: none;
-  border-radius: 18px;
-  color: white;
-  font-size: 17px;
-  font-weight: 600;
-  background: linear-gradient(135deg, #9b65e8, #6735ba);
-  box-shadow: 0 0 30px #9b65e844;
-}
-
-.talk:active {
-  transform: scale(.98);
-}
-
-.message {
-  margin-top: 20px;
-  min-height: 45px;
-  color: #ddc8f5;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.footer {
-  margin-top: 30px;
-  text-align: center;
-  color: #756786;
-  font-size: 12px;
-}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#100b1b;color:white;font-family:-apple-system,sans-serif}
+.app{height:100dvh;display:flex;flex-direction:column;background:radial-gradient(#38224c,#100b1b)}
+header{padding:20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold;color:#e4baff;letter-spacing:2px}
+.status{font-size:12px;color:#9dffc9}
+.scene{position:relative;flex:1;min-height:0;overflow:hidden}
+#world{width:100%;height:100%;display:block}
+.welcome{text-align:center;padding:12px}
+.welcome h2{font-size:25px}
+.welcome p{color:#c4b4d7;font-size:13px;margin-top:6px}
+.controls{padding:18px 22px 25px;text-align:center}
+button{border:none;border-radius:18px;padding:17px;width:100%;font-size:16px;color:white;font-weight:bold;background:linear-gradient(120deg,#a56be8,#7041ba)}
+#reply{font-size:14px;color:#e0c7f8;margin:15px 0;min-height:36px}
+footer{text-align:center;font-size:10px;color:#8d779f;padding-bottom:10px}
 </style>
 </head>
 
 <body>
 <div class="app">
+<header>
+<div class="logo">TIFA AI</div>
+<div class="status">● YOUR COMPANION</div>
+</header>
 
-  <div class="header">
-    <div class="logo">TIFA AI</div>
-    <div class="status">● ONLINE</div>
-  </div>
-
-  <div class="greeting">
-    <h1>Hello, my favorite person 💜</h1>
-    <p>Welcome home. I've been waiting for you.</p>
-  </div>
-
-  <div class="room">
-
-    <div class="window"></div>
-
-    <div class="character">
-      <div class="hair"></div>
-      <div class="head"></div>
-      <div class="neck"></div>
-      <div class="body"></div>
-      <div class="arm left"></div>
-      <div class="arm right"></div>
-      <div class="legs">
-        <div class="leg"></div>
-        <div class="leg"></div>
-      </div>
-    </div>
-
-    <div class="floor"></div>
-    <div class="room-label">TIFA'S HOME · YOUR PRIVATE WORLD</div>
-
-  </div>
-
-  <div class="controls">
-    <button class="talk" onclick="talkToTifa()">
-      🎙 Talk to Tifa
-    </button>
-
-    <div class="message" id="message">
-      Tifa: I'm here with you. Tell me about your day.
-    </div>
-  </div>
-
-  <div class="footer">
-    TIFA AI COMPANION · ALWAYS YOUR FRIEND
-  </div>
-
+<div class="welcome">
+<h2>Welcome home 💜</h2>
+<p>Tifa is waiting to spend time with you</p>
 </div>
 
+<div class="scene">
+<canvas id="world"></canvas>
+</div>
+
+<div class="controls">
+<button onclick="talk()">🎙 Talk to Tifa</button>
+<div id="reply">Tifa: Hey! I'm happy you're home.</div>
+</div>
+
+<footer>TIFA'S PRIVATE VIRTUAL HOME</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
 <script>
-function talkToTifa() {
-  const message = document.getElementById("message");
+const canvas=document.getElementById("world");
+const scene=new THREE.Scene();
+scene.background=new THREE.Color("#21142f");
 
-  message.innerText = "Tifa: I'm listening to you... 💜";
+const camera=new THREE.PerspectiveCamera(35,1,.1,100);
+camera.position.set(0,2.5,8);
+camera.lookAt(0,1.5,0);
 
-  if (!("webkitSpeechRecognition" in window) &&
-      !("SpeechRecognition" in window)) {
-    message.innerText =
-      "Voice recognition isn't supported in this browser yet.";
-    return;
-  }
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(canvas.clientWidth,canvas.clientHeight);
+renderer.shadowMap.enabled=true;
 
-  const SpeechRecognition =
-    window.SpeechRecognition ||
-    window.webkitSpeechRecognition;
+scene.add(new THREE.HemisphereLight("#e7d9ff","#3c2548",2));
 
-  const recognition = new SpeechRecognition();
+const light=new THREE.PointLight("#d9a3ff",30,20);
+light.position.set(0,4,3);
+scene.add(light);
 
-  recognition.lang = "en-IN";
-  recognition.continuous = false;
-  recognition.interimResults = false;
+const floor=new THREE.Mesh(
+new THREE.PlaneGeometry(20,20),
+new THREE.MeshStandardMaterial({color:"#332341"})
+);
+floor.rotation.x=-Math.PI/2;
+floor.position.y=-.05;
+scene.add(floor);
 
-  recognition.onresult = function(event) {
-    const userText =
-      event.results[0][0].transcript;
+const wall=new THREE.Mesh(
+new THREE.PlaneGeometry(12,8),
+new THREE.MeshStandardMaterial({color:"#392747"})
+);
+wall.position.set(0,3,-3);
+scene.add(wall);
 
-    message.innerText =
-      "You: " + userText + "\nTifa: I'm happy you're talking to me!";
+function mat(color,rough=.7){
+return new THREE.MeshStandardMaterial({color,roughness:rough});
+}
 
-    const speech = new SpeechSynthesisUtterance(
-      "I'm happy you're talking to me. Tell me more."
-    );
+const skin=mat("#edc0a2");
+const hair=mat("#211322");
+const dress=mat("#a77bd0");
+const dark=mat("#35263f");
+const eye=mat("#35203a");
 
-    speech.lang = "en-IN";
-    speech.pitch = 1.15;
-    speech.rate = 0.95;
+function sphere(parent,x,y,z,sx,sy,sz,m){
+const mesh=new THREE.Mesh(new THREE.SphereGeometry(1,24,20),m);
+mesh.position.set(x,y,z);
+mesh.scale.set(sx,sy,sz);
+parent.add(mesh);
+return mesh;
+}
 
-    speechSynthesis.speak(speech);
-  };
+function limb(parent,a,b,r1,r2,m){
+const A=new THREE.Vector3(...a);
+const B=new THREE.Vector3(...b);
+const mesh=new THREE.Mesh(
+new THREE.CylinderGeometry(r2,r1,A.distanceTo(B),16),
+m
+);
+mesh.position.copy(A.clone().add(B).multiplyScalar(.5));
+mesh.quaternion.setFromUnitVectors(
+new THREE.Vector3(0,1,0),B.clone().sub(A).normalize()
+);
+parent.add(mesh);
+sphere(parent,...a,r1,r1,r1,m);
+sphere(parent,...b,r2,r2,r2,m);
+return mesh;
+}
 
-  recognition.onerror = function() {
-    message.innerText =
-      "Tifa: I couldn't hear you. Please try again.";
-  };
+const tifa=new THREE.Group();
+scene.add(tifa);
 
-  recognition.start();
+// Legs
+limb(tifa,[-.18,.95,0],[-.2,.15,0],.12,.10,skin);
+limb(tifa,[.18,.95,0],[.2,.15,0],.12,.10,skin);
+
+// Feet
+sphere(tifa,-.2,.08,.12,.14,.07,.25,dark);
+sphere(tifa,.2,.08,.12,.14,.07,.25,dark);
+
+// Dress
+sphere(tifa,0,1.3,0,.34,.5,.23,dress);
+sphere(tifa,0,1.02,0,.43,.25,.27,dress);
+
+// Upper body
+sphere(tifa,0,1.78,0,.28,.32,.2,skin);
+
+// Neck
+sphere(tifa,0,2.05,0,.11,.16,.12,skin);
+
+// Head
+sphere(tifa,0,2.32,0,.28,.37,.25,skin);
+
+// Hair cap
+sphere(tifa,0,2.48,-.04,.30,.28,.27,hair);
+
+// Long hair
+sphere(tifa,-.24,2.18,-.03,.12,.48,.15,hair);
+sphere(tifa,.24,2.18,-.03,.12,.48,.15,hair);
+
+// Bangs
+sphere(tifa,-.12,2.49,.17,.13,.18,.12,hair);
+sphere(tifa,.12,2.49,.17,.13,.18,.12,hair);
+
+// Eyes
+sphere(tifa,-.105,2.34,.225,.035,.045,.025,eye);
+sphere(tifa,.105,2.34,.225,.035,.045,.025,eye);
+
+// Smile
+sphere(tifa,0,2.19,.245,.055,.012,.012,mat("#a65c69"));
+
+// Arms
+limb(tifa,[-.28,1.83,0],[-.48,1.3,.08],.10,.07,skin);
+limb(tifa,[.28,1.83,0],[.48,1.3,.08],.10,.07,skin);
+
+// Room decoration
+function box(x,y,z,sx,sy,sz,color){
+const m=new THREE.Mesh(
+new THREE.BoxGeometry(sx,sy,sz),mat(color)
+);
+m.position.set(x,y,z);
+scene.add(m);
+}
+
+box(-2,1.2,-2,.12,2.4,.12,"#8e67a8");
+box(2,1.2,-2,.12,2.4,.12,"#8e67a8");
+
+const glow=new THREE.PointLight("#9b61ff",8,7);
+glow.position.set(-2,2,1);
+scene.add(glow);
+
+let clock=new THREE.Clock();
+
+function animate(){
+requestAnimationFrame(animate);
+let t=clock.getElapsedTime();
+tifa.position.y=Math.sin(t*1.5)*.035;
+tifa.rotation.y=Math.sin(t*.5)*.12;
+renderer.render(scene,camera);
+}
+animate();
+
+function resize(){
+const w=canvas.clientWidth;
+const h=canvas.clientHeight;
+if(!w||!h)return;
+camera.aspect=w/h;
+camera.updateProjectionMatrix();
+renderer.setSize(w,h,false);
+}
+window.addEventListener("resize",resize);
+resize();
+
+function talk(){
+const reply=document.getElementById("reply");
+
+const SpeechRecognition=
+window.SpeechRecognition||window.webkitSpeechRecognition;
+
+if(!SpeechRecognition){
+reply.innerText="Tifa: Voice recognition isn't available here. Try Safari.";
+return;
+}
+
+const rec=new SpeechRecognition();
+rec.lang="en-IN";
+rec.onstart=()=>reply.innerText="Tifa: I'm listening 💜";
+
+rec.onresult=e=>{
+const text=e.results[0][0].transcript;
+reply.innerText="You: "+text+" | Tifa: I'm happy to hear you!";
+
+const speech=new SpeechSynthesisUtterance(
+"I'm happy to hear you. Tell me more!"
+);
+speech.lang="en-IN";
+speech.pitch=1.15;
+speech.rate=.92;
+speechSynthesis.speak(speech);
+};
+
+rec.onerror=()=>reply.innerText="Tifa: Try speaking again.";
+rec.start();
 }
 </script>
-
 </body>
 </html>
