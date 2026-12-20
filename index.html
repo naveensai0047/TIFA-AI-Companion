@@ -150,9 +150,9 @@ function addCylinder(parent, x, y, z, radius, height, color) {
 }
 
 
+
 function createTifa() {
   const girl = new THREE.Group();
-
   const loader = new THREE.GLTFLoader();
 
   loader.load(
@@ -161,22 +161,44 @@ function createTifa() {
       const model = gltf.scene;
 
       model.scale.set(0.5, 0.5, 0.5);
-      model.position.set(0, 0, 0);
 
       girl.add(model);
 
-      status.textContent = "Realistic Tifa loaded 💜";
+      // Measure the complete model
+      const box = new THREE.Box3().setFromObject(model);
+      const size = box.getSize(new THREE.Vector3());
+      const center = box.getCenter(new THREE.Vector3());
+
+      // Center the character
+      model.position.x -= center.x;
+      model.position.y -= box.min.y;
+      model.position.z -= center.z;
+
+      // Automatically fit camera to the full body
+      const maxDim = Math.max(size.x, size.y, size.z);
+
+      camera.position.set(
+        0,
+        maxDim * 0.55,
+        maxDim * 2.5
+      );
+
+      camera.lookAt(0, maxDim * 0.45, 0);
+      camera.updateProjectionMatrix();
+
+      status.textContent = "Tifa's full model loaded 💜";
     },
     undefined,
     function (error) {
       console.error(error);
-      status.textContent = "Model loading failed. Check the GLB file.";
+      status.textContent = "Tifa model loading failed";
     }
   );
 
   scene.add(girl);
   return girl;
 }
+
 
 
 function init() {
