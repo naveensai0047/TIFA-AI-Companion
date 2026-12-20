@@ -282,8 +282,12 @@ function animate() {
 
   const time = performance.now() * 0.001;
 
-  tifa.position.y = Math.sin(time * 1.5) * 0.04;
-  tifa.rotation.y = Math.sin(time * 0.5) * 0.12;
+  // Gentle breathing and natural idle movement
+tifa.position.y = Math.sin(time * 1.2) * 0.025;
+
+tifa.rotation.y = Math.sin(time * 0.35) * 0.08;
+
+tifa.rotation.x = Math.sin(time * 0.7) * 0.015;
 
   renderer.render(scene, camera);
 }
