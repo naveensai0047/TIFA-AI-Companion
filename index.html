@@ -250,6 +250,12 @@ function init() {
   resize();
   ready = true;
 
+ const testCube = new THREE.Mesh(
+  new THREE.BoxGeometry(1, 1, 1),
+  new THREE.MeshBasicMaterial({ color: 0x00ff00 })
+);
+testCube.position.set(0, 1.5, 0);
+scene.add(testCube);
   animate();
 status.textContent = "TIFA 3D SCENE STARTED";
 }
