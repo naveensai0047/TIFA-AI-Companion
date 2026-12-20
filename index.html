@@ -122,9 +122,8 @@ let scene, camera, renderer, tifa;
 let ready = false;
 
 function makeMaterial(color) {
-  return new THREE.MeshStandardMaterial({
-    color: color,
-    roughness: 0.65
+  return new THREE.MeshBasicMaterial({
+    color: color
   });
 }
 
