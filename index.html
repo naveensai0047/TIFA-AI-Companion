@@ -149,49 +149,35 @@ function addCylinder(parent, x, y, z, radius, height, color) {
   return mesh;
 }
 
+
 function createTifa() {
   const girl = new THREE.Group();
 
-  // Body and outfit
-  addSphere(girl, 0, 1.45, 0, 0.30, 0.48, 0.20, 0xf1c3a5);
-  addSphere(girl, 0, 1.55, 0, 0.32, 0.30, 0.22, 0x292039);
-  addSphere(girl, 0, 1.05, 0, 0.32, 0.35, 0.22, 0x292039);
+  const loader = new THREE.GLTFLoader();
 
-  // Neck and face
-  addCylinder(girl, 0, 1.92, 0, 0.09, 0.20, 0xf1c3a5);
-  addSphere(girl, 0, 2.18, 0, 0.25, 0.31, 0.23, 0xf1c3a5);
+  loader.load(
+    "./realistic-young-woman.glb",
+    function (gltf) {
+      const model = gltf.scene;
 
-  // Hair
-  addSphere(girl, 0, 2.38, -0.04, 0.28, 0.25, 0.25, 0x24142d);
-  addSphere(girl, -0.20, 2.12, -0.02, 0.09, 0.30, 0.18, 0x24142d);
-  addSphere(girl, 0.20, 2.12, -0.02, 0.09, 0.30, 0.18, 0x24142d);
+      model.scale.set(1.5, 1.5, 1.5);
+      model.position.set(0, 0, 0);
 
-  // Eyes
-  addSphere(girl, -0.09, 2.19, 0.205, 0.035, 0.035, 0.025, 0x372047);
-  addSphere(girl, 0.09, 2.19, 0.205, 0.035, 0.035, 0.025, 0x372047);
+      girl.add(model);
 
-  // Arms
-  const leftArm = addSphere(
-    girl, -0.38, 1.48, 0, 0.12, 0.42, 0.13, 0xf1c3a5
+      status.textContent = "Realistic Tifa loaded 💜";
+    },
+    undefined,
+    function (error) {
+      console.error(error);
+      status.textContent = "Model loading failed. Check the GLB file.";
+    }
   );
-  leftArm.rotation.z = 0.15;
 
-  const rightArm = addSphere(
-    girl, 0.38, 1.48, 0, 0.12, 0.42, 0.13, 0xf1c3a5
-  );
-  rightArm.rotation.z = -0.15;
-
-  // Legs
-  addCylinder(girl, -0.15, 0.52, 0, 0.12, 0.65, 0x171324);
-  addCylinder(girl, 0.15, 0.52, 0, 0.12, 0.65, 0x171324);
-
-  addSphere(girl, -0.15, 0.16, 0.08, 0.14, 0.10, 0.23, 0x171324);
-  addSphere(girl, 0.15, 0.16, 0.08, 0.14, 0.10, 0.23, 0x171324);
-
-  girl.position.y = 0;
   scene.add(girl);
   return girl;
 }
+
 
 function init() {
   if (!window.THREE) {
