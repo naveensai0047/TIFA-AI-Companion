@@ -339,19 +339,42 @@ document.getElementById("talk").onclick = () => {
 
   status.textContent = "I'm listening to you...";
 
-  recognition.onresult = (event) => {
-    const words = event.results[0][0].transcript.toLowerCase();
+  
+recognition.onresult = async (event) => {
+  const words = event.results[0][0].transcript;
 
-    if (words.includes("hello") || words.includes("hi")) {
-      speak("Hello! I'm Tifa. How are you today?");
-    } else if (words.includes("your name")) {
-      speak("My name is Tifa. I'm your virtual companion.");
-    } else if (words.includes("how are you")) {
-      speak("I'm happy to be here talking with you.");
-    } else {
-      speak("I heard you say " + words + ". I'm still learning how to respond.");
+  speak("Let me think...");
+
+  try {
+    const response = await fetch(
+      "https://tifa-ai-companion.vercel.app/api/chat",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: words
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      speak("Sorry, my AI connection has a problem.");
+      console.error(data.error);
+      return;
     }
-  };
+
+    speak(data.reply);
+
+  } catch (error) {
+    speak("I couldn't connect to my AI server.");
+    console.error(error);
+  }
+};
+
 
   recognition.onerror = () => {
     status.textContent = "I couldn't hear you. Please try again.";
