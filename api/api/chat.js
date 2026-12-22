@@ -51,7 +51,9 @@ You are a virtual companion, not a human being.`,
 
     return res.status(200).json({ reply });
 
-  } catch (error) {
-    return res.status(500).json({ error: "Tifa server error" });
-  }
+ } catch (error) {
+    console.error("Tifa server error:", error);
+    return res.status(500).json({
+      error: error.message || "Unknown server error"
+    });
 }
