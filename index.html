@@ -304,7 +304,8 @@ try {
   console.error(error);
 }
 
-// Voice response
+
+ // Voice response
 function speak(message) {
   status.textContent = message;
 
@@ -329,7 +330,7 @@ document.getElementById("talk").onclick = () => {
     window.SpeechRecognition || window.webkitSpeechRecognition;
 
   if (!SpeechRecognition) {
-    speak("Voice recognition isn't supported in this browser yet. You can still talk to me using the hello button.");
+    speak("Voice recognition is not supported in this browser.");
     return;
   }
 
@@ -339,64 +340,44 @@ document.getElementById("talk").onclick = () => {
 
   status.textContent = "I'm listening to you...";
 
-  
-document.getElementById("talk").onclick
-  const words = event.results[0][0].transcript;
+  recognition.onresult = async (event) => {
+    const words = event.results[0][0].transcript;
 
-  speak("Let me think...");
+    status.textContent = "Tifa is thinking...";
 
-  try {
-    const response = await fetch(
-      https://tifa-ai-companion.vercel.app/api/api/chat
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          message: words
-        })
+    try {
+      const response = await fetch(
+        "https://tifa-ai-companion.vercel.app/api/api/chat",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: words
+          })
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        speak("My AI server returned an error.");
+        console.error("AI error:", data.error);
+        return;
       }
-    );
 
-    const data = await response.json();
+      speak(data.reply);
 
-    if (!response.ok) {
-      speak("Sorry, my AI connection has a problem.");
-      console.error(data.error);
-      return;
+    } catch (error) {
+      status.textContent = "AI connection failed.";
+      console.error("Connection error:", error);
     }
+  };
 
-    speak(data.reply);
-
-  } catch (error) {
-    speak("I couldn't connect to my AI server.");
-    console.error(error);
-  }
-};
-
-
-  recognition.onerror = () => {
-    status.textContent = "I couldn't hear you. Please try again.";
+  recognition.onerror = (event) => {
+    status.textContent = "Voice error: " + event.error;
   };
 
   recognition.start();
 };
-document.getElementById("status").textContent =
-  "TIFA TEST: JavaScript is running. Three.js = " +
-  (window.THREE ? "LOADED" : "NOT LOADED");
-</script>
-<div id="tifa-debug" style="
-position:fixed;
-top:10px;
-left:10px;
-right:10px;
-z-index:99999;
-background:#111;
-color:#fff;
-padding:15px;
-font-size:16px;
-border:2px solid violet;">
-TIFA TEST: HTML IS WORKING
-</div>
-</html>
