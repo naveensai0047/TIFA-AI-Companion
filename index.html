@@ -340,7 +340,7 @@ document.getElementById("talk").onclick = () => {
   status.textContent = "I'm listening to you...";
 
   
-recognition.onresult = async (event) => {
+document.getElementById("talk").onclick
   const words = event.results[0][0].transcript;
 
   speak("Let me think...");
