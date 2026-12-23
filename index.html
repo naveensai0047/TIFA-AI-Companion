@@ -154,6 +154,7 @@ function addCylinder(parent, x, y, z, radius, height, color) {
 function createTifa() {
   const girl = new THREE.Group();
   const loader = new THREE.GLTFLoader();
+  status.textContent = "Tifa loader started 💜";
 
   loader.load(
     "./realistic-young-woman.glb",
