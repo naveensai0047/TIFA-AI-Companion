@@ -190,9 +190,9 @@ function createTifa() {
     },
     undefined,
     function (error) {
-      console.error(error);
-      status.textContent = "Tifa model loading failed";
-    }
+  console.error("TIFA MODEL ERROR:", error);
+  status.textContent = "Tifa model loading failed: " + error.message;
+}
   );
 
   scene.add(girl);
