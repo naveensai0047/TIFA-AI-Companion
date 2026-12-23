@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,6 +19,7 @@ body {
 }
 
 .app {
+  height: 100vh;
   height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -69,6 +71,7 @@ h1 {
   font-size: 14px;
   min-height: 22px;
   margin-bottom: 12px;
+  overflow-wrap: anywhere;
 }
 
 button {
@@ -105,7 +108,7 @@ button:active {
   <div id="world"></div>
 
   <div class="panel">
-    <div id="status">Tifa is waiting to talk to you 💜</div>
+    <div id="status">Starting Tifa's virtual home 💜</div>
     <button id="talk">🎤 Talk to Tifa</button>
     <button id="hello">💗 Say Hello</button>
     <div class="small">Your companion is here in her virtual room</div>
@@ -113,9 +116,9 @@ button:active {
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-  <script>
+
+<script>
 const world = document.getElementById("world");
 const status = document.getElementById("status");
 
@@ -123,9 +126,7 @@ let scene, camera, renderer, tifa;
 let ready = false;
 
 function makeMaterial(color) {
-  return new THREE.MeshBasicMaterial({
-    color: color
-  });
+  return new THREE.MeshBasicMaterial({ color });
 }
 
 function addSphere(parent, x, y, z, sx, sy, sz, color) {
@@ -139,81 +140,93 @@ function addSphere(parent, x, y, z, sx, sy, sz, color) {
   return mesh;
 }
 
-function addCylinder(parent, x, y, z, radius, height, color) {
-  const mesh = new THREE.Mesh(
-    new THREE.CylinderGeometry(radius, radius, height, 24),
-    makeMaterial(color)
-  );
-  mesh.position.set(x, y, z);
-  parent.add(mesh);
-  return mesh;
-}
-
-
-
 function createTifa() {
   const girl = new THREE.Group();
+
+  if (!THREE.GLTFLoader) {
+    status.textContent = "GLTFLoader library failed to load.";
+    return girl;
+  }
+
   const loader = new THREE.GLTFLoader();
-  status.textContent = "Tifa loader started 💜";
+  status.textContent = "Loading Tifa's 3D model 💜";
 
   loader.load(
     "./realistic-young-woman.glb",
+
     function (gltf) {
-      const model = gltf.scene;
+      try {
+        const model = gltf.scene;
+        model.scale.set(0.5, 0.5, 0.5);
+        girl.add(model);
 
-      model.scale.set(0.5, 0.5, 0.5);
+        const box = new THREE.Box3().setFromObject(model);
+        const size = box.getSize(new THREE.Vector3());
+        const center = box.getCenter(new THREE.Vector3());
 
-      girl.add(model);
+        model.position.set(
+          -center.x,
+          -box.min.y,
+          -center.z
+        );
 
-      // Measure the complete model
-      const box = new THREE.Box3().setFromObject(model);
-      const size = box.getSize(new THREE.Vector3());
-      const center = box.getCenter(new THREE.Vector3());
+        const maxDim = Math.max(size.x, size.y, size.z);
 
-      // Center the character
-      model.position.x -= center.x;
-      model.position.y -= box.min.y;
-      model.position.z -= center.z;
+        if (!isFinite(maxDim) || maxDim <= 0) {
+          status.textContent = "Tifa model has invalid dimensions.";
+          return;
+        }
 
-      // Automatically fit camera to the full body
-      const maxDim = Math.max(size.x, size.y, size.z);
+        const fov = THREE.MathUtils.degToRad(camera.fov);
+        const distance = (maxDim / (2 * Math.tan(fov / 2))) * 1.3;
 
-      camera.position.set(
-        0,
-        maxDim * 0.55,
-        maxDim * 2.5
-      );
+        camera.position.set(
+          0,
+          maxDim * 0.5,
+          distance
+        );
 
-      camera.lookAt(0, maxDim * 0.45, 0);
-      camera.updateProjectionMatrix();
+        camera.near = 0.01;
+        camera.far = Math.max(100, distance * 10);
+        camera.lookAt(0, maxDim * 0.45, 0);
+        camera.updateProjectionMatrix();
 
-      status.textContent = "Tifa's full model loaded 💜";
+        status.textContent = "Tifa's full model loaded 💜";
+      } catch (error) {
+        console.error("TIFA MODEL SETUP ERROR:", error);
+        status.textContent = "Tifa setup error: " + error.message;
+      }
     },
-    undefined,
+
+    function (progress) {
+      if (progress.total > 0) {
+        const percent = Math.round(
+          progress.loaded / progress.total * 100
+        );
+        status.textContent = "Loading Tifa's model: " + percent + "%";
+      }
+    },
+
     function (error) {
-  console.error("TIFA MODEL ERROR:", error);
-  status.textContent = "Tifa model loading failed: " + error.message;
-}
+      console.error("TIFA MODEL ERROR:", error);
+      status.textContent = "Tifa model failed to load. Check browser console.";
+    }
   );
 
   scene.add(girl);
   return girl;
 }
 
-
-
 function init() {
   if (!window.THREE) {
-    status.textContent = "3D library failed to load. Please refresh.";
+    status.textContent = "Three.js failed to load.";
     return;
   }
 
   scene = new THREE.Scene();
   scene.background = new THREE.Color(0x160923);
 
-  camera = new THREE.PerspectiveCamera(
-    35, 1, 0.1, 100
-  );
+  camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
   camera.position.set(0, 2.5, 12);
   camera.lookAt(0, 1.5, 0);
 
@@ -223,10 +236,8 @@ function init() {
   });
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.shadowMap.enabled = true;
   world.appendChild(renderer.domElement);
 
-  // Room floor
   const floor = new THREE.Mesh(
     new THREE.PlaneGeometry(12, 12),
     makeMaterial(0x301b48)
@@ -235,7 +246,6 @@ function init() {
   floor.position.y = -0.02;
   scene.add(floor);
 
-  // Back wall
   const wall = new THREE.Mesh(
     new THREE.PlaneGeometry(12, 6),
     makeMaterial(0x28143c)
@@ -243,11 +253,9 @@ function init() {
   wall.position.set(0, 2.5, -2);
   scene.add(wall);
 
-  // Glowing decorative orbs
   addSphere(scene, -2, 2.5, -1.6, 0.35, 0.35, 0.35, 0x9a45ff);
   addSphere(scene, 2, 2.8, -1.6, 0.25, 0.25, 0.25, 0xd66cff);
 
-  // Lighting
   scene.add(new THREE.HemisphereLight(0xdccaff, 0x28103b, 2));
 
   const light = new THREE.PointLight(0xe1a4ff, 25, 12);
@@ -258,9 +266,7 @@ function init() {
 
   resize();
   ready = true;
-
   animate();
-status.textContent = "TIFA 3D SCENE STARTED";
 }
 
 function resize() {
@@ -283,12 +289,11 @@ function animate() {
 
   const time = performance.now() * 0.001;
 
-  // Gentle breathing and natural idle movement
-tifa.position.y = Math.sin(time * 1.2) * 0.025;
-
-tifa.rotation.y = Math.sin(time * 0.35) * 0.08;
-
-tifa.rotation.x = Math.sin(time * 0.7) * 0.015;
+  if (tifa) {
+    tifa.position.y = Math.sin(time * 1.2) * 0.025;
+    tifa.rotation.y = Math.sin(time * 0.35) * 0.08;
+    tifa.rotation.x = Math.sin(time * 0.7) * 0.015;
+  }
 
   renderer.render(scene, camera);
 }
@@ -301,12 +306,11 @@ window.addEventListener("orientationchange", () => {
 try {
   init();
 } catch (error) {
-  status.textContent = "Tifa's 3D room could not start. Try refreshing.";
-  console.error(error);
+  status.textContent = "3D scene error: " + error.message;
+  console.error("TIFA SCENE ERROR:", error);
 }
 
-
- // Voice response
+// Voice response
 function speak(message) {
   status.textContent = message;
 
@@ -343,7 +347,6 @@ document.getElementById("talk").onclick = () => {
 
   recognition.onresult = async (event) => {
     const words = event.results[0][0].transcript;
-
     status.textContent = "Tifa is thinking...";
 
     try {
@@ -354,9 +357,7 @@ document.getElementById("talk").onclick = () => {
           headers: {
             "Content-Type": "application/json"
           },
-          body: JSON.stringify({
-            message: words
-          })
+          body: JSON.stringify({ message: words })
         }
       );
 
@@ -382,3 +383,6 @@ document.getElementById("talk").onclick = () => {
 
   recognition.start();
 };
+</script>
+</body>
+</html>
