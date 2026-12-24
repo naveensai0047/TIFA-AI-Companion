@@ -1,12 +1,13 @@
 
 export default async function handler(req, res) {
-res.setHeader("Access-Control-Allow-Origin", "https://naveensai0047.github.io");
-res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  res.setHeader("Access-Control-Allow-Origin", "https://naveensai0047.github.io");
+  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
 
-if (req.method === "OPTIONS") {
-  return res.status(200).end();
-}
+  if (req.method === "OPTIONS") {
+    return res.status(200).end();
+  }
+
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Use POST" });
   }
@@ -25,11 +26,8 @@ if (req.method === "OPTIONS") {
         "Authorization": `Bearer ${process.env.OPENAI_API_KEY}`
       },
       body: JSON.stringify({
-        model: "gpt-6.2-sol",
-        instructions: `You are Tifa, a warm, friendly, caring AI companion.
-Understand and speak English and Telugu, including mixed Telugu-English.
-Reply in the language the user uses. Keep replies natural and conversational.
-You are a virtual companion, not a human being.`,
+        model: "gpt-6",
+        instructions: "You are Tifa, a warm, friendly AI companion. Speak English or Telugu based on the user's language. Keep replies natural and conversational. You are a virtual companion, not a human being.",
         input: message
       })
     });
@@ -51,10 +49,10 @@ You are a virtual companion, not a human being.`,
 
     return res.status(200).json({ reply });
 
- } catch (error) {
+  } catch (error) {
     console.error("Tifa server error:", error);
     return res.status(500).json({
       error: error.message || "Unknown server error"
     });
-}
+  }
 }
