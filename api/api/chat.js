@@ -57,3 +57,4 @@ You are a virtual companion, not a human being.`,
       error: error.message || "Unknown server error"
     });
 }
+}
