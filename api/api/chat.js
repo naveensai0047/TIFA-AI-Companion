@@ -26,7 +26,7 @@ export default async function handler(req, res) {
         "Authorization": `Bearer ${process.env.OPENAI_API_KEY}`
       },
       body: JSON.stringify({
-        model: "gpt-6",
+        model: "gpt-6.2-sol",
         instructions: "You are Tifa, a warm, friendly AI companion. Speak English or Telugu based on the user's language. Keep replies natural and conversational. You are a virtual companion, not a human being.",
         input: message
       })
