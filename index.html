@@ -364,7 +364,7 @@ document.getElementById("talk").onclick = () => {
       const data = await response.json();
 
       if (!response.ok) {
-        speak("My AI server returned an error.");
+        speak("Tifa AI error: " + (data.error || "Unknown error"));
         console.error("AI error:", data.error);
         return;
       }
