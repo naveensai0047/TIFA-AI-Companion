@@ -311,20 +311,38 @@ try {
 }
 
 // Voice response
+
 function speak(message) {
   status.textContent = message;
 
   if ("speechSynthesis" in window) {
     speechSynthesis.cancel();
+    speechSynthesis.resume();
 
     const speech = new SpeechSynthesisUtterance(message);
     speech.lang = "en-US";
     speech.pitch = 1.15;
     speech.rate = 0.95;
 
+    const voices = speechSynthesis.getVoices();
+    const voice = voices.find(v => v.lang === "en-US");
+
+    if (voice) {
+      speech.voice = voice;
+    }
+
+    speech.onstart = () => {
+      console.log("Tifa voice started");
+    };
+
+    speech.onerror = (event) => {
+      console.error("Tifa speech error:", event.error);
+    };
+
     speechSynthesis.speak(speech);
   }
 }
+
 
 document.getElementById("hello").onclick = () => {
   speak("Hello! I'm Tifa. I'm happy you're here with me.");
