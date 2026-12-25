@@ -12,7 +12,7 @@ export default async function handler(req, res) {
     if (!text) return res.status(400).json({ error: "Text is required" });
 
     const response = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent",
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-lite-tts:generateContent",
       {
         method: "POST",
         headers: {
