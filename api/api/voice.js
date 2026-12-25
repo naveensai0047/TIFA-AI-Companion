@@ -1,15 +1,30 @@
 
 export default async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "https://naveensai0047.github.io");
+  res.setHeader(
+    "Access-Control-Allow-Origin",
+    "https://naveensai0047.github.io"
+  );
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
 
-  if (req.method === "OPTIONS") return res.status(200).end();
-  if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
+  if (req.method === "OPTIONS") {
+    return res.status(200).end();
+  }
+
+  if (req.method !== "POST") {
+    return res.status(405).json({
+      error: "Method not allowed"
+    });
+  }
 
   try {
     const { text } = req.body || {};
-    if (!text) return res.status(400).json({ error: "Text is required" });
+
+    if (!text) {
+      return res.status(400).json({
+        error: "Text is required"
+      });
+    }
 
     const response = await fetch(
       "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-lite-tts:generateContent",
@@ -27,6 +42,12 @@ export default async function handler(req, res) {
           }],
           generationConfig: {
             responseModalities: ["AUDIO"],
+            responseFormat: [{
+              audio: {
+                mimeType: "AUDIO_WAV",
+                sampleRate: 24000
+              }
+            }],
             speechConfig: {
               voiceConfig: {
                 prebuiltVoiceConfig: {
@@ -47,9 +68,16 @@ export default async function handler(req, res) {
       });
     }
 
-    const audio = data.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData;
+    const audio =
+      data.candidates?.[0]?.content?.parts?.find(
+        p => p.inlineData
+      )?.inlineData;
 
-    if (!audio) return res.status(500).json({ error: "No audio returned" });
+    if (!audio) {
+      return res.status(500).json({
+        error: "No audio returned"
+      });
+    }
 
     return res.status(200).json({
       audio: audio.data,
@@ -57,6 +85,8 @@ export default async function handler(req, res) {
     });
 
   } catch (error) {
-    return res.status(500).json({ error: error.message });
+    return res.status(500).json({
+      error: error.message || "Server error"
+    });
   }
 }
