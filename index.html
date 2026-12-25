@@ -395,7 +395,35 @@ document.getElementById("talk").onclick = () => {
         return;
       }
 
-      speak(data.reply);
+      status.textContent = "Tifa is preparing her voice...";
+
+try {
+  const voiceResponse = await fetch(
+    "https://tifa-ai-companion.vercel.app/api/api/voice",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: data.reply })
+    }
+  );
+
+  const voiceData = await voiceResponse.json();
+
+  if (!voiceResponse.ok) {
+    throw new Error(voiceData.error || "Voice generation failed");
+  }
+
+  const audio = new Audio(
+    "data:" + voiceData.mimeType + ";base64," + voiceData.audio
+  );
+
+  status.textContent = data.reply;
+  await audio.play();
+
+} catch (error) {
+  console.error("Tifa voice error:", error);
+  speak(data.reply);
+}
 
     } catch (error) {
       status.textContent = "AI connection failed.";
