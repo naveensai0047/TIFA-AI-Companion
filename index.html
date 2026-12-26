@@ -418,7 +418,20 @@ try {
   );
 
   status.textContent = data.reply;
+  audio.onended = () => {
+  status.textContent = "Tifa finished speaking 💜";
+};
+
+audio.onerror = () => {
+  speak(data.reply);
+};
+
+try {
   await audio.play();
+} catch (error) {
+  console.error("Audio playback failed:", error);
+  speak(data.reply);
+}
 
 } catch (error) {
   console.error("Tifa voice error:", error);
