@@ -410,7 +410,8 @@ try {
   const voiceData = await voiceResponse.json();
   status.textContent = "Tifa is playing her voice 💜";
 console.log("Tifa voice data:", voiceData.mimeType);
-console.log("Audio data exists:", !!voiceData.audio);
+console.log("Audio length:", voiceData.audio?.length);
+console.log("Audio MIME:", voiceData.mimeType);
 
   if (!voiceResponse.ok) {
     throw new Error(voiceData.error || "Voice generation failed");
