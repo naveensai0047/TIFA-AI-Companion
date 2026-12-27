@@ -408,7 +408,7 @@ try {
   );
 
   const voiceData = await voiceResponse.json();
-  status.textContent = "Tifa received her voice data 💜";
+  status.textContent = "Tifa is playing her voice 💜";
 console.log("Tifa voice data:", voiceData.mimeType);
 console.log("Audio data exists:", !!voiceData.audio);
 
@@ -433,22 +433,6 @@ audio.play().catch(error => {
   console.error("Audio play error:", error);
   speak(data.reply);
 });
-
-  status.textContent = "Tifa is starting her voice... 💜";
-  audio.onended = () => {
-  status.textContent = "Tifa finished speaking 💜";
-};
-
-audio.onerror = () => {
-  speak(data.reply);
-};
-
-try {
-  await audio.play();
-} catch (error) {
-  console.error("Audio playback failed:", error);
-  speak(data.reply);
-}
 
 } catch (error) {
   console.error("Tifa voice error:", error);
