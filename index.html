@@ -414,8 +414,22 @@ try {
   }
 
   const audio = new Audio(
-    "data:" + voiceData.mimeType + ";base64," + voiceData.audio
-  );
+  "data:" + voiceData.mimeType + ";base64," + voiceData.audio
+);
+
+audio.onended = () => {
+  status.textContent = "Tifa is waiting to talk to you 💜";
+};
+
+audio.onerror = () => {
+  console.error("Audio playback failed");
+  speak(data.reply);
+};
+
+audio.play().catch(error => {
+  console.error("Audio play error:", error);
+  speak(data.reply);
+});
 
   status.textContent = data.reply;
   audio.onended = () => {
