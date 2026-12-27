@@ -64,7 +64,7 @@ export default async function handler(req, res) {
 
     if (!response.ok) {
       return res.status(response.status).json({
-        error: data.error?.message || "Gemini TTS failed"
+        error: JSON.stringify(data)
       });
     }
 
