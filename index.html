@@ -408,6 +408,9 @@ try {
   );
 
   const voiceData = await voiceResponse.json();
+  status.textContent = "Tifa received her voice data 💜";
+console.log("Tifa voice data:", voiceData.mimeType);
+console.log("Audio data exists:", !!voiceData.audio);
 
   if (!voiceResponse.ok) {
     throw new Error(voiceData.error || "Voice generation failed");
