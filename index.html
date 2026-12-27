@@ -434,7 +434,7 @@ audio.play().catch(error => {
   speak(data.reply);
 });
 
-  status.textContent = data.reply;
+  status.textContent = "Tifa is starting her voice... 💜";
   audio.onended = () => {
   status.textContent = "Tifa finished speaking 💜";
 };
