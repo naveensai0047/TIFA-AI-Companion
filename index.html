@@ -398,6 +398,7 @@ document.getElementById("talk").onclick = () => {
       status.textContent = "Tifa is preparing her voice...";
 
 try {
+  alert("Tifa voice code reached!");
   const voiceResponse = await fetch(
     "https://tifa-ai-companion.vercel.app/api/api/voice",
     {
