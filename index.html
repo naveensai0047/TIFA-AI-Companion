@@ -408,6 +408,11 @@ try {
   );
 
   const voiceData = await voiceResponse.json();
+  alert(
+  "Audio length: " + (voiceData.audio?.length || 0) +
+  "\nMIME type: " + (voiceData.mimeType || "missing") +
+  "\nError: " + (voiceData.error || "none")
+);
   status.textContent = "Tifa is playing her voice 💜";
 console.log("Tifa voice data:", voiceData.mimeType);
 status.textContent =
