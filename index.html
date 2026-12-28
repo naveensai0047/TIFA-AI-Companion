@@ -410,6 +410,11 @@ try {
   const voiceData = await voiceResponse.json();
   alert(
   "Audio length: " + (voiceData.audio?.length || 0) +
+  "\nMIME: " + (voiceData.mimeType || "missing") +
+  "\nError: " + JSON.stringify(voiceData.error || "none")
+);
+  alert(
+  "Audio length: " + (voiceData.audio?.length || 0) +
   "\nMIME type: " + (voiceData.mimeType || "missing") +
   "\nError: " + (voiceData.error || "none")
 );
