@@ -42,7 +42,7 @@ export default async function handler(req, res) {
           }],
           generationConfig: {
             responseModalities: ["AUDIO"],
-            responseFormat: [{
+            : [{
               audio: {
                 mimeType: "AUDIO_WAV",
                 sampleRate: 24000
