@@ -356,7 +356,19 @@ document.getElementById("hello").onclick = () => {
   speak("Hello! I'm Tifa. I'm happy you're here with me.");
 };
 
+
 document.getElementById("talk").onclick = () => {
+  speechSynthesis.cancel();
+
+  const unlockVoice = new SpeechSynthesisUtterance(" ");
+  unlockVoice.lang = "en-US";
+  unlockVoice.volume = 0;
+  speechSynthesis.speak(unlockVoice);
+  speechSynthesis.resume();
+
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
   const SpeechRecognition =
     window.SpeechRecognition || window.webkitSpeechRecognition;
 
