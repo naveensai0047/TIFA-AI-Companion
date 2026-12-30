@@ -359,6 +359,14 @@ document.getElementById("hello").onclick = () => {
 
 document.getElementById("talk").onclick = () => {
 
+  speechSynthesis.cancel();
+
+  const unlockVoice = new SpeechSynthesisUtterance("Hello");
+  unlockVoice.lang = "en-US";
+  unlockVoice.volume = 0;
+
+  speechSynthesis.speak(unlockVoice);
+
   const SpeechRecognition =
     window.SpeechRecognition || window.webkitSpeechRecognition;
 
