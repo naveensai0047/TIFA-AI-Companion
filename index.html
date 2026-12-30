@@ -124,6 +124,7 @@ const status = document.getElementById("status");
 
 let scene, camera, renderer, tifa;
 let ready = false;
+let tifaTalking = false;
 
 function makeMaterial(color) {
   return new THREE.MeshBasicMaterial({ color });
@@ -338,7 +339,17 @@ function speak(message) {
       console.error("Tifa speech error:", event.error);
     };
 
-    speechSynthesis.speak(speech);
+    tifaTalking = true;
+
+speech.onend = () => {
+  tifaTalking = false;
+};
+
+speech.onerror = () => {
+  tifaTalking = false;
+};
+
+speechSynthesis.speak(speech);
   }
 
   if (speechSynthesis.getVoices().length > 0) {
