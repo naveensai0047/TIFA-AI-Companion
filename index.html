@@ -161,6 +161,23 @@ function createTifa() {
         const model = gltf.scene;
         model.scale.set(0.5, 0.5, 0.5);
         girl.add(model);
+        mixer = new THREE.AnimationMixer(model);
+
+animations = {};
+
+gltf.animations.forEach((clip) => {
+  animations[clip.name] = mixer.clipAction(clip);
+});
+
+const idleAnimation = gltf.animations.find((clip) =>
+  /idle|standing/i.test(clip.name)
+);
+
+if (idleAnimation) {
+  animations[idleAnimation.name].play();
+}
+
+console.log("Tifa animations loaded:", gltf.animations.map(a => a.name));
 
         const box = new THREE.Box3().setFromObject(model);
         const size = box.getSize(new THREE.Vector3());
