@@ -368,6 +368,10 @@ function speak(message) {
     };
 
     tifaTalking = true;
+    if (animations["Wave"]) {
+  animations["Wave"].reset();
+  animations["Wave"].play();
+}
 
 speech.onend = () => {
   tifaTalking = false;
