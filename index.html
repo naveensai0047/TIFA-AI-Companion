@@ -320,6 +320,11 @@ function animate() {
 
   if (mixer) {
     mixer.update(0.016);
+    if (tifaTalking && headBone && neckBone) {
+  headBone.rotation.y = Math.sin(time * 2) * 0.12;
+  headBone.rotation.x = Math.sin(time * 3) * 0.04;
+  neckBone.rotation.y = Math.sin(time * 1.5) * 0.04;
+}
   }
 
   if (tifa) {
