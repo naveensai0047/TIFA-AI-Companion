@@ -177,7 +177,11 @@ if (idleAnimation) {
   animations[idleAnimation.name].play();
 }
 
-console.log("Tifa animations loaded:", gltf.animations.map(a => a.name));
+alert(
+  "Tifa bones:\n" +
+  model.getObjectByProperty("type", "SkinnedMesh")
+    ?.skeleton.bones.map(bone => bone.name).join("\n")
+);
         const boneNames = model.getObjectByProperty("type", "SkinnedMesh")
   ?.skeleton.bones.map(bone => bone.name) || [];
 
