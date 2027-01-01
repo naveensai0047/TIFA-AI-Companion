@@ -159,6 +159,8 @@ function createTifa() {
     function (gltf) {
       try {
         const model = gltf.scene;
+        const headBone = model.getObjectByName("mixamorigHead");
+const neckBone = model.getObjectByName("mixamorigNeck");
         model.scale.set(0.5, 0.5, 0.5);
         girl.add(model);
         mixer = new THREE.AnimationMixer(model);
