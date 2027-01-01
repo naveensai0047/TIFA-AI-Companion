@@ -178,11 +178,10 @@ if (idleAnimation) {
 }
 
 console.log("Tifa animations loaded:", gltf.animations.map(a => a.name));
-        console.log(
-  "Tifa bones:",
-  model.getObjectByProperty("type", "SkinnedMesh")
-    ?.skeleton.bones.map(bone => bone.name)
-);
+        const boneNames = model.getObjectByProperty("type", "SkinnedMesh")
+  ?.skeleton.bones.map(bone => bone.name) || [];
+
+status.textContent = "Bones: " + boneNames.join(", ");
 
         const box = new THREE.Box3().setFromObject(model);
         const size = box.getSize(new THREE.Vector3());
