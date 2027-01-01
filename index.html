@@ -181,15 +181,18 @@ if (idleAnimation) {
   animations[idleAnimation.name].play();
 }
 
-alert(
-  "Tifa bones:\n" +
-  model.getObjectByProperty("type", "SkinnedMesh")
-    ?.skeleton.bones.map(bone => bone.name).join("\n")
-);
-        const boneNames = model.getObjectByProperty("type", "SkinnedMesh")
-  ?.skeleton.bones.map(bone => bone.name) || [];
+const mouthBones = model
+  .getObjectByProperty("type", "SkinnedMesh")
+  ?.skeleton.bones
+  .filter(bone => /jaw|mouth|lip|teeth/i.test(bone.name))
+  .map(bone => bone.name) || [];
 
-status.textContent = "Bones: " + boneNames.join(", ");
+alert(
+  mouthBones.length
+    ? "Tifa mouth bones:\n" + mouthBones.join("\n")
+    : "No mouth or jaw bones found."
+);
+        
 
         const box = new THREE.Box3().setFromObject(model);
         const size = box.getSize(new THREE.Vector3());
