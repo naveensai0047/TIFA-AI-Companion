@@ -322,23 +322,10 @@ function animate() {
 
   if (mixer) {
     mixer.update(0.016);
-    if (tifaTalking && headBone && neckBone) {
-  headBone.rotation.y = Math.sin(time * 2) * 0.12;
-  headBone.rotation.x = Math.sin(time * 3) * 0.04;
-  neckBone.rotation.y = Math.sin(time * 1.5) * 0.04;
-}
   }
 
   if (tifa) {
     if (tifaTalking) {
-      if (headBone) {
-  headBone.rotation.y = Math.sin(time * 2) * 0.12;
-  headBone.rotation.x = Math.sin(time * 3) * 0.04;
-}
-
-if (neckBone) {
-  neckBone.rotation.y = Math.sin(time * 1.5) * 0.04;
-}
       tifa.position.y = Math.sin(time * 4) * 0.045;
       tifa.rotation.y = Math.sin(time * 2) * 0.12;
       tifa.rotation.x = Math.sin(time * 3) * 0.035;
@@ -347,6 +334,12 @@ if (neckBone) {
       tifa.rotation.y = Math.sin(time * 0.35) * 0.08;
       tifa.rotation.x = Math.sin(time * 0.7) * 0.015;
     }
+  }
+
+  if (headBone && neckBone && tifaTalking) {
+    headBone.rotation.y = Math.sin(time * 2) * 0.12;
+    headBone.rotation.x = Math.sin(time * 3) * 0.04;
+    neckBone.rotation.y = Math.sin(time * 1.5) * 0.04;
   }
 
   renderer.render(scene, camera);
