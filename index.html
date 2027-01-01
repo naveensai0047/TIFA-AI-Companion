@@ -324,6 +324,14 @@ function animate() {
 
   if (tifa) {
     if (tifaTalking) {
+      if (headBone) {
+  headBone.rotation.y = Math.sin(time * 2) * 0.12;
+  headBone.rotation.x = Math.sin(time * 3) * 0.04;
+}
+
+if (neckBone) {
+  neckBone.rotation.y = Math.sin(time * 1.5) * 0.04;
+}
       tifa.position.y = Math.sin(time * 4) * 0.045;
       tifa.rotation.y = Math.sin(time * 2) * 0.12;
       tifa.rotation.x = Math.sin(time * 3) * 0.035;
